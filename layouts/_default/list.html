@@ -38,6 +38,16 @@
 </div>
 {{- end }}
 
+{{- if and .IsSection (eq .Section "second-brain") }}
+{{- with .RegularPages.ByTitle }}
+<ul class="post-content">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}
+{{- else }}
+
 {{- $pages := union .RegularPages .Sections }}
 
 {{- if .IsHome }}
@@ -115,6 +125,8 @@
   </nav>
 </footer>
 {{- end }}
+
+{{- end }}{{/* end section list */}}
 
 {{- end }}{{/* end profileMode */}}
 
