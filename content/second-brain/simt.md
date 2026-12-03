@@ -6,4 +6,6 @@ author: Cedric
 draft: false
 ---
 
-SIMT（Single Instruction, Multiple Threads）是一种执行模型。在 NVIDIA [GPU]({{< relref "/second-brain/gpu.md" >}}) 上，调度器把同一条指令发给一个 [warp]({{< relref "/second-brain/warp.md" >}}) 中当前参与执行的线程，每个线程用自己的数据。若线程走到不同分支，各条路径执行时只启用走该路径的线程。
+- Single Instruction, Multiple Threads。
+- 在 NVIDIA [GPU]({{< relref "/second-brain/gpu.md" >}}) 上，同一条指令发给 [Warp]({{< relref "/second-brain/warp.md" >}}) 中当前参与执行的线程，各线程用自己的数据。
+- 遇到分支发散时，每次只启用走当前路径的线程。
