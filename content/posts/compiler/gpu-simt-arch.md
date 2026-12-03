@@ -11,7 +11,9 @@ tags:
   - gpu-simt-arch
 
 ---
-尽可能具体地解释 SIMT 架构在 NVIDIA [GPU]({{< relref "/second-brain/gpu.md" >}})（使用 CUDA 术语）中的分层和硬件资源管理。
+尽可能具体地解释 [SIMT]({{< relref "/second-brain/simt.md" >}}) 架构在 NVIDIA [GPU]({{< relref "/second-brain/gpu.md" >}})（使用 CUDA 术语）中的分层和硬件资源管理。
+
+概念词条：[CUDA Core]({{< relref "/second-brain/cuda-core.md" >}})、[warp]({{< relref "/second-brain/warp.md" >}})、[线程块（Thread Block）]({{< relref "/second-brain/thread-block.md" >}})、[SM]({{< relref "/second-brain/sm.md" >}})。
 
 想象一个金字塔结构，从最底层的物理执行单元开始向上构建：
 ---
@@ -28,8 +30,8 @@ tags:
 ### 2. Warp (线程束) - SIMT 的基本执行单位
 
 *   **概念**：
-    *   一个 Warp 是由 **32 个 CUDA Cores** 组成的集合（NVIDIA GPU 通常是 32 个线程一个 Warp，AMD GPU 可能是 64 个线程一个 Wavefront）。
-    *   这 32 个线程在硬件层面被**捆绑在一起**，它们在同一时钟周期内**执行同一条指令**。
+    *   在 NVIDIA GPU 上，一个 Warp 按 **32 个线程**分组。
+    *   调度器向 Warp 中当前参与执行的线程发射同一条指令。
     *   **关键点**：虽然它们执行相同的指令，但每个线程都有自己独立的**程序计数器 (PC)** 和**寄存器状态**。这是 SIMT 区别于 SIMD 的核心。
 *   **资源管理**：
     *   **指令发射**：一个 Warp 调度器一次向一个 Warp 发射一条指令。
